@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "MMM-FlightDeals configuration",
+  "type": "object",
+  "properties": {
+    "header": {
+      "description": "Fallback heading when no top-level MagicMirror header is set.",
+      "default": "Flight Deals",
+      "type": "string"
+    },
+    "width": {
+      "description": "Display width, for example \"450px\" or a number of pixels.",
+      "default": "450px",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      ]
+    },
+    "apiKey": {
+      "description": "SerpApi account key. Leave empty to use the server environment variable SERPAPI_API_KEY.",
+      "default": "",
+      "type": "string"
+    },
+    "departureAirports": {
+      "description": "IATA airport codes: up to 5 in combined mode or 20 in individual/rotating mode.",
+      "default": [
+        "MAN",
+        "EMA",
+        "LBA"
+      ],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z]{3}$"
+      },
+      "maxItems": 20,
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "destinationRegion": {
+      "description": "Local country-based region filter: anywhere, europe, asia, africa, north america, south america, oceania, antarctica.",
+      "default": "anywhere",
+      "type": "string",
+      "enum": [
+        "anywhere",
+        "europe",
+        "asia",
+        "africa",
+        "north america",
+        "south america",
+        "oceania",
+        "antarctica"
+      ]
+    },
+    "destinationAirports": {
+      "description": "Optional allowed arrival IATA codes; an empty list allows any destination airport.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z]{3}$"
+      },
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "includedCountries": {
+      "description": "Optional list of English country names or ISO alpha-2 country codes to allow.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100
+    },
+    "excludedDestinations": {
+      "description": "Destination city names, IATA airport codes or Google destination IDs to exclude; case-insensitive.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100
+    },
+    "excludedCountries": {
+      "description": "List of English country names or ISO alpha-2 codes to exclude.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100
+    },
+    "tripType": {
+      "description": "\"return\" or \"one-way\". Return prices include both flights as quoted by the provider.",
+      "default": "return",
+      "type": "string",
+      "enum": [
+        "return",
+        "one-way"
+      ]
+    },
+    "directFlightsOnly": {
+      "description": "Only allow deals whose provider stop count is zero.",
+      "default": true,
+      "type": "boolean"
+    },
+    "maxFlightMinutes": {
+      "description": "Maximum provider-reported flight duration in minutes; 0 disables this filter.",
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080
+    },
+    "adults": {
+      "description": "Number of adult passengers requested, 1\u20139. Search for one adult to compare per-person return fares.",
+      "default": 1,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9
+    },
+    "currency": {
+      "description": "Three-letter currency code, such as GBP, EUR or USD.",
+      "default": "GBP",
+      "type": "string",
+      "pattern": "^[A-Za-z]{3}$"
+    },
+    "maxPrice": {
+      "description": "Maximum provider-quoted flight fare in the selected currency, including the return leg for return searches.",
+      "default": 100,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "searchDaysAhead": {
+      "description": "Rolling departure window in days from today; starts tomorrow unless departureDateFrom is set. 1\u2013330.",
+      "default": 90,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 330
+    },
+    "departureDateFrom": {
+      "description": "Optional fixed earliest departure date, YYYY-MM-DD. Past start dates are clamped to today.",
+      "default": "",
+      "type": "string",
+      "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+    },
+    "departureDateTo": {
+      "description": "Optional fixed latest departure date, YYYY-MM-DD. Overrides the rolling end of the window.",
+      "default": "",
+      "type": "string",
+      "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+    },
+    "returnDateTo": {
+      "type": "string",
+      "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$",
+      "default": "",
+      "description": "Optional latest return date YYYY-MM-DD; keep return trips within a month."
+    },
+    "departureWeekdays": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Sunday",
+          "sunday",
+          "SUNDAY",
+          "Monday",
+          "monday",
+          "MONDAY",
+          "Tuesday",
+          "tuesday",
+          "TUESDAY",
+          "Wednesday",
+          "wednesday",
+          "WEDNESDAY",
+          "Thursday",
+          "thursday",
+          "THURSDAY",
+          "Friday",
+          "friday",
+          "FRIDAY",
+          "Saturday",
+          "saturday",
+          "SATURDAY"
+        ]
+      },
+      "default": [],
+      "maxItems": 7,
+      "uniqueItems": true,
+      "description": "Allowed full weekday names for outbound flights, e.g. Thursday; exact date searches. Empty allows any day."
+    },
+    "returnWeekdays": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Sunday",
+          "sunday",
+          "SUNDAY",
+          "Monday",
+          "monday",
+          "MONDAY",
+          "Tuesday",
+          "tuesday",
+          "TUESDAY",
+          "Wednesday",
+          "wednesday",
+          "WEDNESDAY",
+          "Thursday",
+          "thursday",
+          "THURSDAY",
+          "Friday",
+          "friday",
+          "FRIDAY",
+          "Saturday",
+          "saturday",
+          "SATURDAY"
+        ]
+      },
+      "default": [],
+      "maxItems": 7,
+      "uniqueItems": true,
+      "description": "Allowed full weekday names for return flights, e.g. Sunday; ignored for one-way. Empty allows any day."
+    },
+    "specificDates": {
+      "type": "array",
+      "description": "Explicit date pairs override rolling and range-based date settings. One outbound and return pair per object. Return date omitted for one-way.",
+      "default": [],
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": [
+          "departureDate"
+        ],
+        "properties": {
+          "departureDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "returnDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "maxDateQueries": {
+      "type": "integer",
+      "description": "Maximum exact date searches in each refresh. Over-limit combinations are rejected before API requests.",
+      "default": 12,
+      "minimum": 1,
+      "maximum": 30
+    },
+    "minTripDays": {
+      "description": "Minimum return date minus departure date (nights); 1\u201330; ignored for one-way.",
+      "default": 2,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+    },
+    "maxTripDays": {
+      "description": "Maximum return date minus departure date (nights); 1\u201330; ignored for one-way.",
+      "default": 4,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+    },
+    "weekendOnly": {
+      "description": "Return: Fri/Sat outbound, Sun/Mon return, up to three nights; one-way Fri/Sat/Sun. Overridden by explicit weekday lists or specificDates.",
+      "default": false,
+      "type": "boolean"
+    },
+    "maxResults": {
+      "description": "Maximum number of displayed results, 1\u2013100.",
+      "default": 30,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "resultsPerPage": {
+      "description": "Number of deals displayed on each slide, 1\u201320.",
+      "default": 5,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "sortBy": {
+      "description": "price, date, destination, duration or discount. Discount sorts largest first; others ascending.",
+      "default": "price",
+      "type": "string",
+      "enum": [
+        "price",
+        "date",
+        "destination",
+        "duration",
+        "discount"
+      ]
+    },
+    "uniqueDestinations": {
+      "description": "Keep the cheapest matching deal per destination city before sorting.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showCountryFlags": {
+      "description": "Display locally bundled, full-colour PNG flag icons for known countries.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showCountry": {
+      "description": "Show the destination country below its city name.",
+      "default": false,
+      "type": "boolean"
+    },
+    "showDepartureAirport": {
+      "description": "Show the outbound departure IATA code in the From column, independent of QR mode.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showArrivalAirport": {
+      "description": "Show the outbound arrival IATA code beneath the full destination city name.",
+      "default": false,
+      "type": "boolean"
+    },
+    "showAirline": {
+      "description": "Display the provider-reported airline in smaller brackets alongside the destination city.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showFlightDuration": {
+      "description": "Show reported flight duration and number of stops below the travel dates.",
+      "default": false,
+      "type": "boolean"
+    },
+    "showNewDeals": {
+      "description": "Mark cities not present in the preceding successful search as new (does not mark the first search).",
+      "default": true,
+      "type": "boolean"
+    },
+    "showPriceChanges": {
+      "description": "Display the increase or decrease for an identical route, dates and airline versus the previous successful search.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showDiscount": {
+      "description": "Show the provider-reported discount compared with its average fare, where supplied.",
+      "default": false,
+      "type": "boolean"
+    },
+    "showUpdateTime": {
+      "description": "Display the last successful search time in brackets after the title (local mirror time).",
+      "default": true,
+      "type": "boolean"
+    },
+    "showSlideCounter": {
+      "description": "Show the current page and total pages on the right of the heading when more than one page exists.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showSearchSummary": {
+      "description": "Show the compact two-line search summary above results (extra details only for constrained dates).",
+      "default": true,
+      "type": "boolean"
+    },
+    "showFooter": {
+      "description": "Show compact status (deal count, next update, API usage) and booking reminder.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showDisclaimer": {
+      "description": "Show the booking reminder independently of the footer status. Hiding it does not remove the main demo warning.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showApiUsage": {
+      "description": "Show local API attempts and allowance in the footer.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showQrCode": {
+      "description": "Generate a QR code for the highlighted result, linking to Google Flights, and cycle through each visible result.",
+      "default": true,
+      "type": "boolean"
+    },
+    "qrSize": {
+      "description": "Target minimum QR size in pixels, 120\u2013300. Long URLs may need a larger matrix for readability.",
+      "default": 160,
+      "type": "integer",
+      "minimum": 120,
+      "maximum": 300
+    },
+    "useColour": {
+      "description": "Use green/amber/orange price thresholds and coloured price changes.",
+      "default": true,
+      "type": "boolean"
+    },
+    "priceThresholds": {
+      "description": "Two ascending amounts in the configured currency: up to the first is green, up to the second is amber, above the second is orange.",
+      "default": [
+        50,
+        75
+      ],
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "locale": {
+      "description": "Locale for currency and date formatting, e.g. en-GB.",
+      "default": "en-GB",
+      "type": "string"
+    },
+    "updateInterval": {
+      "description": "Minimum time between searches in milliseconds, 3,600,000\u2013604,800,000 (6 hours by default).",
+      "default": 21600000,
+      "type": "integer",
+      "minimum": 3600000,
+      "maximum": 604800000
+    },
+    "rotationInterval": {
+      "description": "Minimum time a results page stays visible in milliseconds, 5,000\u20133,600,000. QR mode extends this to show every deal.",
+      "default": 30000,
+      "type": "integer",
+      "minimum": 5000,
+      "maximum": 3600000
+    },
+    "monthlyApiLimit": {
+      "description": "Maximum local reserved request attempts per API key in a rolling 31-day period (1\u2013100,000).",
+      "default": 250,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "cacheMaxAge": {
+      "description": "Maximum age of cached results shown after a request failure, 3,600,000\u2013604,800,000 milliseconds (48 hours by default).",
+      "default": 172800000,
+      "type": "integer",
+      "minimum": 3600000,
+      "maximum": 604800000
+    },
+    "requestTimeout": {
+      "description": "Maximum time allowed for each API request in milliseconds, 5,000\u2013120,000.",
+      "default": 25000,
+      "type": "integer",
+      "minimum": 5000,
+      "maximum": 120000
+    },
+    "demoMode": {
+      "description": "Use clearly labelled illustrative results without needing a key or making API requests.",
+      "default": false,
+      "type": "boolean"
+    },
+    "debug": {
+      "description": "Log sanitised error messages from the helper (never logs the API key or raw request URL).",
+      "default": false,
+      "type": "boolean"
+    },
+    "qrRotationInterval": {
+      "description": "Minimum time each individual QR code stays visible in milliseconds, 5,000\u2013120,000; 12 seconds by default.",
+      "default": 12000,
+      "type": "integer",
+      "minimum": 5000,
+      "maximum": 120000
+    },
+    "airportSearchMode": {
+      "type": "string",
+      "enum": [
+        "combined",
+        "individual",
+        "rotating"
+      ],
+      "default": "combined",
+      "description": "Combined searches all origins together (max 5); individual searches each origin; rotating searches one origin per refresh (max 20 for either separate mode)."
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tripType": {
+            "const": "one-way"
+          }
+        },
+        "required": [
+          "tripType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "specificDates": {
+            "items": {
+              "not": {
+                "required": [
+                  "returnDate"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "specificDates": {
+            "items": {
+              "required": [
+                "returnDate"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

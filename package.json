@@ -1,0 +1,17 @@
+{
+  "name": "mmm-flightdeals",
+  "version": "1.0.0",
+  "description": "Discover return and one-way flight deals from your chosen airports, budget and travel dates on MagicMirror².",
+  "author": "TouaregWarrior",
+  "license": "MIT",
+  "main": "MMM-FlightDeals.js",
+  "keywords": ["magicmirror", "flights", "travel", "deals", "google-flights"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TouaregWarrior/MMM-FlightDeals.git"
+  },
+  "bugs": {"url": "https://github.com/TouaregWarrior/MMM-FlightDeals/issues"},
+  "homepage": "https://github.com/TouaregWarrior/MMM-FlightDeals#readme",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test"}
+}
