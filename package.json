@@ -1,4 +1,5 @@
 {
+  "type": "commonjs",
   "name": "mmm-flightdeals",
   "version": "1.0.0",
   "description": "Discover return and one-way flight deals from your chosen airports, budget and travel dates on MagicMirror².",
