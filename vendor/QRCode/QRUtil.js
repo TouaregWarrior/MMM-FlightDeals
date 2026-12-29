@@ -163,8 +163,8 @@ var QRUtil = {
         
         var moduleCount = qrCode.getModuleCount();
         var lostPoint = 0;
-        var row = 0; 
-        var col = 0;
+        var row; 
+        var col;
 
         
         // LEVEL1

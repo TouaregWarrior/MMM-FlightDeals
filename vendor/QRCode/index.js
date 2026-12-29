@@ -53,7 +53,7 @@ QRCode.prototype = {
 	make : function() {
 		// Calculate automatically typeNumber if provided is < 1
 		if (this.typeNumber < 1 ){
-			var typeNumber = 1;
+			var typeNumber;
 			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
 				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
 
