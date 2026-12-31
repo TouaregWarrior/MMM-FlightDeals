@@ -20,7 +20,7 @@ The module displays example deals within a 180-day rolling search window in demo
 - Highlight destinations appearing since the previous search and track price movements for identical itineraries.
 - Scan the rotating QR code with your phone to open the matching Google Flights result; no touch screen required. QR codes are generated locally.
 - Persistent cache of successful searches, plus a safety limit on request attempts, shared across module instances using the same key.
-- Configurable display and no additional npm runtime dependencies.
+- Configurable display and no additional npm dependencies.
 - Clearly labelled demo mode to try the module before requesting an API key.
 
 ## Requirements
@@ -65,20 +65,18 @@ For your first test, use `demoMode: true`. Then replace `YOUR_API_KEY` with your
 Open `~/MagicMirror/config/config.js` and add the module object below to your existing `modules` array, keeping your other modules in place.
 
 ```js
-modules: [
-  {
-    module: "MMM-FlightDeals",
-    position: "top_right",
-    config: {
-      apiKey: "YOUR_API_KEY",
-      departureAirports: ["MAN", "EMA", "LBA"],
-      maxPrice: 100,
-      tripType: "return",
-      minTripDays: 2,
-      maxTripDays: 4
-    }
+{
+  module: "MMM-FlightDeals",
+  position: "top_right",
+  config: {
+    apiKey: "YOUR_API_KEY",
+    departureAirports: ["MAN", "EMA", "LBA"],
+    maxPrice: 100,
+    tripType: "return",
+    minTripDays: 2,
+    maxTripDays: 4
   }
-]
+},
 ```
 
 The default is a one-adult, economy, nonstop return search in GBP, with departures over the next 90 days and stays of two to four nights.
@@ -159,7 +157,7 @@ Replace the example key with your own. To use fixed departure dates, set both `d
     "debug": false,
     "qrRotationInterval": 12000
   }
-}
+},
 ```
 
 ### Search a specific month, Thursday to Sunday
@@ -186,7 +184,7 @@ For example, a three-night return trip in March 2027, with both dates within the
     updateInterval: 86400000,
     showQrCode: false
   }
-}
+},
 ```
 
 This example makes separate exact searches for 4–7, 11–14, 18–21 and 25–28 March. The API receives each permitted date pair with all departure airports in the same request, rather than finding general cheap dates and discarding the wrong weekdays. The one-day refresh uses four attempts per day, or 124 attempts over 31 days if all four dates remain in the future. As a departure passes it drops out of the search. Other airfare filters remain active.
@@ -213,7 +211,7 @@ If you already know which weekends work for everyone, provide the exact outbound
     updateInterval: 86400000,
     showQrCode: false
   }
-}
+},
 ```
 
 An explicit list takes priority over all rolling date, fixed range, weekday and trip length settings. Use dates in YYYY-MM-DD format; each return stay must last 1–30 nights. Duplicate pairs are removed and past departure dates are ignored. For `tripType: "one-way"`, use e.g. `[{ departureDate: "2027-03-04" }]` without a return date.
